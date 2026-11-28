@@ -1,0 +1,10 @@
+ClearLag 1.0.0 — Initial public release
+- Configurable dropped-item cleanup with a five-minute default and player-drop protection grace period.
+- Category-based manual cleanup for items, mobs, villagers, XP, other supported entities and all supported categories.
+- Vanilla-first diagnostics for entities, chunks, hoppers and redstone; hopper/redstone diagnostics do not modify gameplay.
+- Live performance monitoring, rolling history, dashboard, health assessment and configurable alerts.
+- Optional SQLite persistence for monitoring history.
+- Optional PlaceholderAPI, WorldGuard, Citizens and MythicMobs integrations with isolated loading.
+- Modrinth update checking, version and integration commands, clickable chat links and context-aware tab completion.
+- Repository-maintained editable English language file and configuration/documentation guides.
+- Original ClearLag creator: bob7l. Current developer and maintainer: imjakedeason.

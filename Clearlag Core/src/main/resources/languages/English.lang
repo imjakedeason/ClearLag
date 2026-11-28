@@ -1,0 +1,266 @@
+# ClearLag official English language file
+# Maintained in: https://github.com/imjakedeason/ClearLag
+# Developer and maintainer: imjakedeason
+# Original ClearLag creator: bob7l
+# Original language-system inspiration: https://github.com/bob7l/Clearlag-Languages
+#
+# Server copy: plugins/ClearLag/languages/English.lang
+# You may edit message text below. Keep message keys and replacement placeholders intact.
+# Missing keys automatically fall back to the bundled English defaults.
+#
+# version(1)
+# Welcome to Clearlag's language file! Here you can modify the various strings ClearLag uses to suit your language, or preference
+# -- NOTE: This is the format: '<key>({replaceables}...):<message>'
+# -- NOTE: The replaceables are replaced depending on order, not the actual key name. So you may customize the key names too!
+# -- NOTE: The { ... } symbols represent a message block. This is applicable anywhere you want... Do not include any characters with {, or }
+
+####----> Commands -->
+command.error.wrongUsage({usage},{name})=&cWrong usage: &8/&7lagg {name} {usage}
+command.error.noPermission({name})=&cYou do not have permission to use &8/&7lagg {name}
+command.error.onlyForPlayer()=&cThis command can only be used by players!
+
+##]-> /lagg
+command.lagg.nopermission()=&cYou do not have permission to use this command!
+command.lagg.header()=&5--- &d&lClearLag Commands &5---
+command.lagg.footer()=&5---------------
+command.lagg.helpline({name})= &4- &8/&5lagg &d{name}
+
+##]-> /lagg version
+command.version.name()=version
+command.version.usage()=
+command.version.desc()=(Displays ClearLag version and credits)
+
+##]-> /lagg update
+command.update.name()=update
+command.update.usage()=
+command.update.desc()=(Checks for the latest ClearLag release on Modrinth)
+
+##]-> /lagg admin
+command.admin.name()=admin
+command.admin.desc()=(Control Clearlag's modules)
+command.admin.usage()=
+command.admin.enabledModules({moduleList})=&aEnabled Reloadable modules: &7{moduleList}
+command.admin.noReloadableFields({module})={module} &cdoes not contain any reloadable fields!
+command.admin.notEnabled({module})=&cThis module is not enabled!
+command.admin.reload({module})=&aModule {module} has been reloaded!
+command.admin.failedReload({module})=&cFailed to reload module {module}
+command.admin.invalidModule({argument})=&cInvalid module: {argument}
+command.admin.enabledModules({modules})=&aEnabled Modules: &7{modules}
+command.admin.stoppedModule({module})=&aModule {module} has been &cstopped&a!
+command.admin.startableModules({modules})=&aStart-able Modules: &7{modules}
+command.admin.alreadyEnabled({module})=&cThis module is already enabled!
+command.admin.enabled({module})=&aModule {module} has been enabled!
+command.admin.moduleStatus({listeners},{commands},{tasks},{modules})={
+&5--- &d&lModule Status &5---
+              &8[&7Gray = Disabled&8]   &8[&aGreen = Enabled&8]
+&6Listeners: {commands}
+&6Commands: {commands}
+&6Tasks: {tasks}
+&6Modules: {modules}
+}
+command.admin.help()={
+&5--- &d&lModule Commands &5---
+&4  - &5/lagg admin &creload &d<module>
+&4  - &5/lagg admin &cstop &d<module>
+&4  - &5/lagg admin &cstart &d<module>
+&4  - &5/lagg admin &clist
+&5--------------
+}
+
+##]-> /lagg area
+command.area.name()=area
+command.area.usage()=<radius>
+command.area.desc()=(Clears entities from your radius)
+command.area.error({arg})=&4Invalid argument specified&8: &c{arg}
+command.area.message({removed},{radius})=&6[&aClearLag&6] &5{removed} &dEntities have been removed within a radius of &5{radius}&d!
+
+##]-> /lagg checkchunk
+command.checkchunk.name()=checkchunk
+command.checkchunk.usage()=
+command.checkchunk.desc()=(Displays chunk's entities)
+command.checkchunk.header()=&4*&5&m                            &8(&a&lChunk Info&8)&5&m                              &4*
+command.checkchunk.tilelist()=&5 Tile Entities&8:
+command.checkchunk.entitylist()=&5 Entities&8:
+command.checkchunk.line({count},{type})=   &8- &ax{count} &7{type}
+command.checkchunk.footer()=&4*&5&m                                                                             &4*
+
+##]-> /lagg check
+command.check.name()=check
+command.check.usage()=[world1, world2...]
+command.check.desc()=(Counts entities in your world(s))
+command.check.invalidworld({arg})=&4Invalid world specified&8: {arg}
+command.check.header()=&4*&5&m                          &8(&a&lServer Status&8)&5&m                           &4*
+command.check.printed({removed1},{mobs},{animals},{players},{chunks},{activehoppers},{inactivehoppers},{spawners},{uptime},{tps},{usedmemory},{maxmemory},{freememory})={
+&5   Items on the ground: &d{removed1}
+&5   Mobs alive: &d{mobs}
+&5   Friendly-Mobs alive: &d{animals}
+&5   Players alive: &d{players}
+&5   Chunks loaded: &d{chunks}
+&5   Active hoppers: &d{activehoppers}
+&5   Idle hoppers: &d{inactivehoppers}
+&5   Active mob spawners: &d{spawners}
+&5   Uptime: &d{uptime}
+&5   Current TPS: &d{tps}
+&5   RAM Usage: &d{usedmemory}&7/&d{maxmemory} &7MB
+&5   Free Memory: &d{freememory} &7MB
+}
+command.check.footer()=&4*&5&m                                                                             &4*
+
+##]-> /lagg chunk
+command.chunk.name()=chunk
+command.chunk.usage()=[list-size]
+command.chunk.desc()=(Finds laggy chunks)
+command.chunk.header()=&7&m                           &7( &dLargest Chunks &7)&m                           "
+command.chunk.print({order},{world},{x},{z},{count})=&4{order}&7) &5World: &d{world}  &5x: &d{x}  &5z: &d{z}  &5Entities: &d{count}
+
+##]-> /lagg clear
+command.clear.name()=clear
+command.clear.usage()=[items|mobs|villagers|xp|other|all]
+command.clear.desc()=(Clears dropped items or a selected entity category)
+command.clear.message({count})=&6[&aClearLag&6] &a&dYou just removed &5{count}&d entities!
+command.clear.help()={
+&e/lagg clear &7- Removes dropped items only.
+&e/lagg clear mobs &7- Removes eligible mobs; tamed pets are protected.
+&e/lagg clear villagers &7- Removes unemployed villagers; employed villagers are protected.
+&e/lagg clear xp &7- Removes experience orbs.
+&e/lagg clear other &7- Removes miscellaneous projectiles and temporary entities.
+&e/lagg clear all &7- Runs all supported categories; players, tamed pets, armor stands and employed villagers are protected.
+}
+
+##]-> /lagg gc
+command.gc.name()=gc
+command.gc.usage()=
+command.gc.desc()=(Request garbage collecter)
+command.gc.message()=&6[&aClearLag&6] &a&dRequesting immediate garbage collection! &7(Warning: Java's VM will automatically efficiently free memory. Only use this command to debug or to force clear a large heap)
+
+##]-> /lagg halt
+command.halt.name()=halt
+command.halt.usage()=[on/off]
+command.halt.desc()=(Halts most server activity)
+command.halt.halted()=&6[&aClearLag&6] &a&dServer activity has been &chalted&d!
+command.halt.unhalted()=&6[&aClearLag&6] &a&aServer activity is no longer halted!
+
+##]-> /lagg killmobs
+command.killmobs.name()=killmobs
+command.killmobs.usage()=
+command.killmobs.desc()=(Clears mobs from your worlds)
+command.killmobs.message({count})=&6[&aClearLag&6] &a&5{count} &dMobs have been removed!
+
+##]-> /lagg profile
+command.profile.name()=profile
+command.profile.usage()=<sample-seconds> <sample-type>
+command.profile.desc()=(Profile lag inducing events)
+command.profile.invalidtime({arg})=&4Invalid sample time specified&8: &c{arg}
+command.profile.invalidprofiler({arg},{profilers})={
+&4Invalid Profiler Specified&8: &c{arg}
+&cValid Profilers&8: &7{profilers}
+}
+command.profile.nosamples()=&cNo samples logged during sample time
+command.profile.header()=&7&m                           &7( &dChunk Samples &7)&m
+command.profile.line({listing},{world},{x},{z},{samples})=&4{listing}&7) &5World: &d{world}&7, &5x: &d{x}&7, &5z: &d{z}   &5Sample Size: &d{samples}
+command.profile.started({time})=&6[&aClearLag&6] &aProfiler started, running for &7{time} &aseconds
+
+##]-> /lagg reload
+command.reload.name()=reload
+command.reload.usage()=
+command.reload.desc()=(Reloads clearlag)
+command.reload.begin()=&6[&aClearLag&6] &dAttempting to reload modules...
+command.reload.successful()=&6[&aClearLag&6] &dModules have been reloaded!
+
+##]-> /lagg samplememory
+command.samplememory.name()=samplememory
+command.samplememory.usage()=<sample-seconds>
+command.samplememory.desc()=(Sample memory/GC usage)
+command.samplememory.usagehelp()={
+&eMemory sampler: &d/lagg samplememory <seconds>
+&eMeasures JVM memory changes and garbage-collection activity for the specified duration.
+&eExample: &d/lagg samplememory 30 &7(runs for 30 seconds; valid range: 1-3600).
+}
+command.samplememory.invalidinteger({arg})=&4Invalid integer specified&8: &c{arg}
+command.samplememory.begin({time})=&aRunning memory sampler for &7{time} &aseconds
+command.samplememory.header()=&4*&5&m                       &8(&a&lMemory Tick Stats&8)&5&m                        &4*
+command.samplememory.memory({high},{average})={
+&aMemory (In MB):
+&5   Highest Memory Usage Per-tick: &d{high}
+&5   Average Memory Usage Per-tick: &d{average}
+}
+command.samplememory.gc({total},{highest},{lowest},{averagetime},{averageticks})={
+&aGarbage Collector (Based on ticks, in Milliseconds):
+&5   Total GC collections (By Tick): &d{total}
+&5   Highest Garbage Collector time: &d{highest}
+&5   Lowest Garbage Collector time: &d{lowest}
+&5   Average Garbage Collector time: &d{averagetime}
+&5   Average Ticks Between Collections: &d{averageticks}
+}
+command.samplememory.notenoughtime()=&cNot a long enough sample-time for garbage collector results
+
+##]-> /lagg sampleticks
+command.sampleticks.name()=sampleticks
+command.sampleticks.usage()=[ticksToSample] [raw/stats]
+command.sampleticks.desc()=(Sample your server's ticks)
+command.sampleticks.usagehelp()={
+&eTick sampler: &d/lagg sampleticks <ticks> [raw|stats]
+&eMeasures server tick duration. The first argument is a tick count (1-12000).
+&eUse &draw &efor individual timings or &dstats &efor a summary.
+&eExample: &d/lagg sampleticks 100 stats
+}
+command.sampleticks.start({threadname},{time})=&aStarted full-tick sampling on thread &7{threadname} &afor &7{time} &aticks &7(Estimation, not 100% exact)
+command.sampleticks.rawheader()=&cRaw tick-timings: &7(Normal tick is between 0-50ms in time)
+command.sampleticks.rawprint({time})=&8 - {time}
+command.sampleticks.print({large},{small},{average},{spikes})={
+&aTick-Stats: &7(Normal tick is between 0-50ms in time)
+&5   Largest-tick: {large}
+&5   Smallest-tick: {small}
+&5   Average-tick: {average}
+&5   Spikes: {spikes}
+}
+
+##]-> /lagg tpchunk
+command.tpchunk.name()=tpchunk
+command.tpchunk.usage()=<x> <z> [world]
+command.tpchunk.desc()=(Teleport to chunks)
+command.tpchunk.begin()=&6[&aClearLag&6] &dAttempting to reload modules...
+command.tpchunk.successful()=&6[&aClearLag&6] &dModules have been reloaded!
+command.tpchunk.invalidinteger({arg})=&4Invalid integer specified&8: &c{arg}
+command.tpchunk.invalidworld({arg})=&4World does not exist&8: &c{arg}
+command.tpchunk.teleported({x},{z})=&6[&aClearLag&6] &dTeleported to chunk: &5{x}&7, &5{z}
+
+##]-> /lagg tps
+command.tps.name()=tps
+command.tps.usage()=
+command.tps.desc()=(Displays server's average tick rate)
+command.tps.print({tps})=&6[&aClearLag&6] &a{tps}
+
+##]-> /lagg unloadchunks
+command.unloadchunks.name()=unloadchunks
+command.unloadchunks.usage()=
+command.unloadchunks.desc()=(Unloads unused chunks)
+command.unloadchunks.print({chunks})=&6[&aClearLag&6] &5{chunks} &dchunks have been unloaded!
+
+##]-> /lagg memory
+command.memory.name()=memory
+command.memory.usage()=[tick-rate]
+command.memory.desc()=(View Heap info)
+command.memory.message()=&5Started JVM heap sampling on the listed memory pools
+command.memory.invalidinteger({arg})=&4Invalid poll-rate specified&8: &c{arg}
+
+##]-> /lagg performance
+command.performance.name()=performance
+command.performance.usage()=[tick-rate]
+command.performance.desc()=(View Server Performance)
+command.performance.message()=&5Started thread sampling (More &1sleep&5 is better!)
+command.performance.invalidinteger({arg})=&4Invalid poll-rate specified&8: &c{arg}
+
+command.diagnostics.name()=diagnostics
+command.diagnostics.usage()=[summary|hoppers|redstone|chunks] [world]
+command.diagnostics.desc()=(Read-only entity, hopper, redstone and chunk diagnostics)
+
+
+command.monitor.name()=monitor
+command.monitor.usage()=[summary|health|dashboard [world]|history [minutes]|entities [world]|alerts]
+command.monitor.desc()=(View server health, performance metrics, dashboard and history)
+
+##]-> /lagg integrations
+command.integrations.name()=integrations
+command.integrations.usage()=
+command.integrations.desc()=(Displays optional plugin integrations)
